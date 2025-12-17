@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillCentrum</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../assets/css/main.css">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-content">
+                <h1 class="brand">SkillCentrum</h1>
+                <div class="profile-icon">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section with Search -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="hero-content">
+                    <h2 class="hero-title">Search to find a Talent</h2>
+                    
+                    <!-- Search Box -->
+                    <div class="search-section">
+                        <div class="search-box">
+                            <div class="search-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <input type="text" class="search-input" placeholder="Search talents...">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Most View Section -->
+        <section class="most-view-section">
+            <div class="container">
+                <h2 class="section-title">Most view</h2>
+                
+                <!-- Skills Grid -->
+                <div class="skills-grid">
+                    <!-- Web Developer -->
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="skill-name">Web Developer</h3>
+                    </div>
+                    
+                    <!-- Cyber Security -->
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="skill-name">Cyber Security</h3>
+                    </div>
+                    
+                    <!-- Digital Marketer -->
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <h3 class="skill-name">Digital Marketer</h3>
+                    </div>
+                    
+                    <!-- Product Designer -->
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-pencil-ruler"></i>
+                        </div>
+                        <h3 class="skill-name">Product Designer</h3>
+                    </div>
+                    
+                    <!-- Data Analyst -->
+                    <div class="skill-card">
+                        <div class="skill-icon">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3 class="skill-name">Data Analyst</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Navigation/Actions -->
+    <div class="bottom-actions">
+        <div class="container">
+            <div class="bottom-content">
+                <!-- Sign in and Join buttons -->
+                <div class="auth-buttons">
+                    <button class="btn signin-btn">Sign in</button>
+                    <button class="btn join-btn">Join</button>
+                </div>
+                
+                <!-- Theme Toggle at bottom right -->
+                <div class="theme-toggle-wrapper">
+                    <div class="theme-toggle">
+                        <span class="theme-text">Theme</span>
+                        <label class="switch">
+                            <input type="checkbox" id="themeToggle">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Modal (Hidden by default, shows after 8 seconds) -->
+    <div class="welcome-modal" id="welcomeModal">
+        <!-- STEP 1: Select Role (Freelancer/Client) -->
+        <div class="modal-step step-1 active">
+            <div class="modal-content">
+                <!-- Top Icon/Vector -->
+                <div class="modal-header">
+                    <div class="modal-icon">
+                        <div class="success-icon">✓</div>
+                    </div>
+                    
+                    <!-- Main Message -->
+                    <h2 class="modal-title">Hey User, your account has been created!</h2>
+                    <p class="modal-subtitle">What brings you to Skillcentrum?</p>
+                    
+                    <!-- Subtext -->
+                    <p class="modal-description">We'll tailor your experience to fit your needs.</p>
+                </div>
+                
+                <!-- Options Side by Side -->
+                <div class="modal-options-horizontal">
+                    <!-- Freelancer Option -->
+                    <div class="option-card" data-option="freelancer">
+                        <div class="option-icon">
+                            <img src="../assets/images/freelance.png" alt="Freelancer" class="option-image">
+                        </div>
+                        <h3 class="option-title">I'm a freelancer</h3>
+                        <p class="option-desc">Looking for work opportunities</p>
+                    </div>
+                    
+                    <!-- Client Option -->
+                    <div class="option-card" data-option="client">
+                        <div class="option-icon">
+                            <img src="../assets/images/client.png" alt="Client" class="option-image">
+                        </div>
+                        <h3 class="option-title">I am a client</h3>
+                        <p class="option-desc">Looking to hire talent</p>
+                    </div>
+                </div>
+                
+                <!-- Next Button -->
+                <div class="modal-footer">
+                    <button class="btn modal-next-btn" id="step1NextBtn" disabled>
+                        Next
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+     <!-- STEP 2: Freelancer Onboarding -->
+<div class="modal-step step-2">
+    <div class="modal-content">
+        <!-- Header -->
+        <div class="modal-header">
+            <h2 class="modal-title">What makes your SkillCentrum Profile Stand Out?</h2><br>
+            <p class="modal-subtitle">First impressions matter make yours unforgettable with a SkillCentrum profile that shines.</p>
+        </div>
+        
+        <!-- Tips Grid (2 columns side by side) -->
+        <div class="modal-tips-grid">
+            <!-- Column 1 -->
+            <div class="tips-column">
+                <!-- Tip 1 -->
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">Take your time</h3>
+                        <p class="tip-description">Take your time in creating your profile so it's exactly as you want it to be.</p>
+                    </div>
+                </div>
+
+                <!-- Tip 2 -->
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">Accurate Skills</h3>
+                        <p class="tip-description">Accurately describe your professional skills to help you get more work.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Column 2 -->
+            <div class="tips-column">
+                <!-- Tip 3 -->
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">Add Credibility</h3>
+                        <p class="tip-description">Add credibility by linking out to your relevant professional networks.</p>
+                    </div>
+                </div>
+
+                <!-- Tip 4 -->
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <div class="tip-content">
+                        <h3 class="tip-title">Profile Picture</h3>
+                        <p class="tip-description">Put a face to your name! Upload a profile picture that clearly shows your face.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Action Buttons -->
+        <div class="modal-actions">
+            <button class="btn modal-back-btn" id="step2BackBtn">
+                <i class="fas fa-arrow-left"></i>
+                Back
+            </button>
+            <button class="btn modal-continue-btn" id="step2ContinueBtn">
+                Continue
+                <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+    <!-- JavaScript -->
+    <script src="../assets/js/main.js"></script>
+</body>
+</html>

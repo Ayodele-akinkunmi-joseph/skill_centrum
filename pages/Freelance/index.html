@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Info - SkillCentrum</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/freelance.css">
+</head>
+<body class="setup-page">
+    <!-- Top Navigation -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand-section">
+                    <h1 class="brand">SkillCentrum</h1>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="setup-container">
+        <!-- Progress Steps Navigation -->
+        <div class="steps-navigation">
+            <div class="steps-list">
+                <div class="step-item active">
+                    <span class="step-number">1</span>
+                    <span class="step-text">Personal Info</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-item">
+                    <span class="step-number">2</span>
+                    <span class="step-text">Portfolio</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-item">
+                    <span class="step-number">3</span>
+                    <span class="step-text">Account Security</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-track">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 20%;"></div>
+                </div>
+                <div class="progress-info">
+                    <div class="progress-percentage">
+                        <span id="currentPercent">20%</span> Complete
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <div class="form-container">
+                <!-- Form Header -->
+                <div class="form-header">
+                    <h2 class="form-title">Personal Info</h2>
+                    <p class="form-subtitle">
+                        Tell us a bit about yourself. This information will appear on your 
+                        public profile, so that potential buyers can get to know you better.
+                    </p>
+                </div>
+
+                <!-- Form Content -->
+                <form class="personal-form" id="personalInfoForm">
+                    <!-- Full Name Section -->
+                    <div class="form-group">
+                        <div class="form-group-header">
+                            <h3 class="group-title">Full Name*</h3>
+                            <span class="privacy-badge">
+                                <i class="fas fa-lock"></i>
+                                private
+                            </span>
+                        </div>
+                        
+                        <div class="name-fields">
+                            <div class="input-group">
+                                <label class="input-label">First Name*</label>
+                                <input type="text" class="form-input" id="firstName" placeholder="Enter your first name" required>
+                                <div class="error-message" style="display: none;">Please enter your first name</div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label class="input-label">Last Name*</label>
+                                <input type="text" class="form-input" id="lastName" placeholder="Enter your last name" required>
+                                <div class="error-message" style="display: none;">Please enter your last name</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Display Name -->
+                    <div class="form-group">
+                        <div class="form-group-header">
+                            <h3 class="group-title">Display Name*</h3>
+                        </div>
+                        <div class="input-group">
+                            <input type="text" class="form-input" id="displayName" placeholder="Doneenkordesign_50" required>
+                            <div class="input-hint">This is how your name will appear to clients</div>
+                            <div class="error-message" style="display: none;">Please enter your display name</div>
+                        </div>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="form-group">
+                        <div class="form-group-header">
+                            <h3 class="group-title">Gender*</h3>
+                        </div>
+                        <div class="input-group">
+                            <div class="select-wrapper">
+                                <select class="form-select" id="gender" required>
+                                    <option value="" selected >Select gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                    <option value="prefer-not-to-say">Prefer not to say</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-arrow"></i>
+                            </div>
+                            <div class="error-message" style="display: none;">Please select your gender</div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Picture -->
+                    <div class="form-group">
+                        <div class="form-group-header">
+                            <h3 class="group-title">Profile picture*</h3>
+                        </div>
+                        <div class="profile-picture-upload">
+                            <div class="upload-area" id="uploadArea">
+                                <div class="upload-icon">
+                                    <i class="fas fa-camera"></i>
+                                </div>
+                                <div class="upload-text">
+                                    <p>Drag & drop your photo here or</p>
+                                    <button type="button" class="upload-btn" id="uploadBtn">Browse Files</button>
+                                </div>
+                                <input type="file" id="profilePicture" class="file-input" accept="image/*" style="display: none;" required>
+                            </div>
+                            <div class="upload-hint">Recommended size: 400x400 px, max 5MB</div>
+                            <div class="error-message" style="display: none;">Please upload a profile picture</div>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <div class="form-group-header">
+                            <h3 class="group-title">Description*</h3>
+                        </div>
+                        <div class="input-group">
+                            <textarea class="form-textarea" id="description" placeholder="Share a bit about your work experience, cool projects you've completed, and your area of expertise" rows="6" required></textarea>
+                            <div class="textarea-hint">
+                                <i class="fas fa-info-circle"></i>
+                                <span id="charCount">0</span>/150 characters minimum
+                            </div>
+                            <div class="error-message" style="display: none;">Please enter at least 150 characters</div>
+                        </div>
+                    </div>
+
+                    <!-- Languages -->
+                    <div class="form-group">
+                        <div class="form-group-header">
+                            <h3 class="group-title">Languages*</h3>
+                        </div>
+                        
+                        <!-- Language Input Row -->
+                        <div class="language-input-row">
+                            <div class="language-field">
+                                <label class="input-label">Language</label>
+                                <input type="text" class="form-input" id="languageInput" placeholder="Enter language">
+                            </div>
+                            
+                            <div class="level-field">
+                                <label class="input-label">Language Level</label>
+                                <div class="select-wrapper">
+                                    <select class="form-select" id="levelSelect">
+                                        <option value="" disabled selected>Select level</option>
+                                        <option value="basic">Basic</option>
+                                        <option value="conversational">Conversational</option>
+                                        <option value="fluent">Fluent</option>
+                                        <option value="native">Native/Bilingual</option>
+                                    </select>
+                                    <i class="fas fa-chevron-down select-arrow"></i>
+                                </div>
+                            </div>
+                            
+                            <div class="add-btn-container">
+                                <button type="button" class="btn-add-language" id="addLanguageBtn">
+                                    <i class="fas fa-plus"></i>
+                                    Add
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Language List -->
+                        <div class="languages-list" id="languagesList">
+                            <div class="empty-list-message">
+                                No languages added yet. Add your first language above.
+                            </div>
+                        </div>
+                        <div class="error-message" id="languagesError" style="display: none;">Please add at least one language</div>
+                    </div>
+
+                    <!-- Required Note -->
+                    <div class="required-note">*Mandatory fields</div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-back" id="backBtn">
+                            <i class="fas fa-arrow-left"></i>
+                            Back
+                        </button>
+                        <button type="submit" class="btn btn-continue" id="continueBtn">
+                            Continue to Portfolio
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p class="footer-text">© 2024 SkillCentrum. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../../assets/js/freelance.js"></script>
+</body>
+</html>

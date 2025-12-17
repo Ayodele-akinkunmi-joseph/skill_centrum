@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Security - SkillCentrum</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/freelance.css">
+</head>
+<body class="setup-page">
+    <!-- Top Navigation -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand-section">
+                    <h1 class="brand">SkillCentrum</h1>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="setup-container">
+        <!-- Progress Steps Navigation -->
+        <div class="steps-navigation">
+            <div class="steps-list">
+                <div class="step-item completed">
+                    <span class="step-number">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="step-text">Personal Info</span>
+                </div>
+                <div class="step-connector completed"></div>
+                <div class="step-item completed">
+                    <span class="step-number">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="step-text">Portfolio</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-item active">
+                    <span class="step-number">3</span>
+                    <span class="step-text">Account Security</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-track">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 85%;"></div>
+                </div>
+                <div class="progress-info">
+                    <div class="progress-percentage">
+                        <span id="currentPercent">85%</span> Complete
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <div class="form-container">
+                <!-- Form Header -->
+                <div class="form-header">
+                    <h2 class="form-title">Account Security</h2>
+                    <p class="form-subtitle">
+                        Secure your account with two-factor authentication and password updates.
+                    </p>
+                </div>
+
+                <!-- Form Content -->
+                <form class="security-form" id="securityForm">
+                    <!-- Two-Factor Authentication -->
+                    <div class="form-group">
+                        <div class="security-option">
+                            <div class="security-header">
+                                <h3 class="group-title">
+                                    <i class="fas fa-shield-alt"></i>
+                                    Two-Factor Authentication
+                                </h3>
+                                <label class="switch">
+                                    <input type="checkbox" id="twoFactorToggle">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                            <p class="security-description">
+                                Add an extra layer of security to your account. When enabled, you'll need to enter a verification code from your mobile device in addition to your password.
+                            </p>
+                            
+                            <!-- 2FA Setup (Initially hidden) -->
+                            <div class="two-factor-setup" id="twoFactorSetup" style="display: none;">
+                                <div class="setup-steps">
+                                    <div class="setup-step">
+                                        <h4>Step 1: Scan QR Code</h4>
+                                        <div class="qr-code-placeholder">
+                                            <div class="qr-code">
+                                                <!-- QR Code would be generated here -->
+                                                <div class="qr-placeholder">
+                                                    <i class="fas fa-qrcode"></i>
+                                                    <p>QR Code will appear here</p>
+                                                </div>
+                                            </div>
+                                            <p class="qr-instruction">
+                                                Scan this QR code with your authenticator app (Google Authenticator, Authy, etc.)
+                                            </p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="setup-step">
+                                        <h4>Step 2: Enter Verification Code</h4>
+                                        <div class="verification-input">
+                                            <input type="text" class="form-input verification-code" id="verificationCode" placeholder="Enter 6-digit code" maxlength="6">
+                                            <button type="button" class="btn-verify" id="verifyCodeBtn">Verify</button>
+                                        </div>
+                                        <p class="verification-hint">
+                                            Enter the 6-digit code from your authenticator app
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Password Update -->
+                    <div class="form-group">
+                        <div class="security-option">
+                            <div class="security-header">
+                                <h3 class="group-title">
+                                    <i class="fas fa-key"></i>
+                                    Password Update
+                                </h3>
+                            </div>
+                            <div class="password-fields">
+                                <div class="input-group">
+                                    <label class="input-label">Current Password*</label>
+                                    <div class="password-input-wrapper">
+                                        <input type="password" class="form-input" id="currentPassword" placeholder="Enter current password" required>
+                                        <button type="button" class="toggle-password" data-target="currentPassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="error-message" style="display: none;">Please enter your current password</div>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label class="input-label">New Password*</label>
+                                    <div class="password-input-wrapper">
+                                        <input type="password" class="form-input" id="newPassword" placeholder="Enter new password" required>
+                                        <button type="button" class="toggle-password" data-target="newPassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="password-strength">
+                                        <div class="strength-meter">
+                                            <div class="strength-bar" id="strengthBar"></div>
+                                        </div>
+                                        <div class="strength-text" id="strengthText">Password strength</div>
+                                    </div>
+                                    <div class="password-requirements">
+                                        <p>Password must contain:</p>
+                                        <ul>
+                                            <li id="req-length">At least 8 characters</li>
+                                            <li id="req-uppercase">One uppercase letter</li>
+                                            <li id="req-lowercase">One lowercase letter</li>
+                                            <li id="req-number">One number</li>
+                                            <li id="req-special">One special character</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="input-group">
+                                    <label class="input-label">Confirm New Password*</label>
+                                    <div class="password-input-wrapper">
+                                        <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm new password" required>
+                                        <button type="button" class="toggle-password" data-target="confirmPassword">
+                                            <i class="fas fa-eye"></i>
+                                        </button>
+                                    </div>
+                                    <div class="error-message" id="passwordMatchError" style="display: none;">Passwords do not match</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Email Verification -->
+                    <div class="form-group">
+                        <div class="security-option">
+                            <div class="security-header">
+                                <h3 class="group-title">
+                                    <i class="fas fa-envelope"></i>
+                                    Email Verification
+                                </h3>
+                                <span class="verification-status verified">
+                                    <i class="fas fa-check-circle"></i>
+                                    Verified
+                                </span>
+                            </div>
+                            <p class="security-description">
+                                Your email address is verified. You'll receive important notifications and security alerts at this address.
+                            </p>
+                            <div class="email-display">
+                                <span class="email-address">user@example.com</span>
+                                <button type="button" class="btn-change-email" id="changeEmailBtn">
+                                    Change Email
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Session Management -->
+                    <div class="form-group">
+                        <div class="security-option">
+                            <div class="security-header">
+                                <h3 class="group-title">
+                                    <i class="fas fa-desktop"></i>
+                                    Active Sessions
+                                </h3>
+                            </div>
+                            <div class="sessions-list">
+                                <div class="session-item current">
+                                    <div class="session-info">
+                                        <div class="session-device">
+                                            <i class="fas fa-desktop"></i>
+                                            <div>
+                                                <strong>Current Session</strong>
+                                                <span>Chrome on Windows • Now</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <span class="session-status active">Active</span>
+                                </div>
+                                
+                                <div class="session-item">
+                                    <div class="session-info">
+                                        <div class="session-device">
+                                            <i class="fas fa-mobile-alt"></i>
+                                            <div>
+                                                <strong>iPhone 13</strong>
+                                                <span>Safari on iOS • 2 hours ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn-logout-device">
+                                        Logout
+                                    </button>
+                                </div>
+                                
+                                <div class="session-item">
+                                    <div class="session-info">
+                                        <div class="session-device">
+                                            <i class="fas fa-desktop"></i>
+                                            <div>
+                                                <strong>MacBook Pro</strong>
+                                                <span>Firefox on macOS • 3 days ago</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="button" class="btn-logout-device">
+                                        Logout
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="session-actions">
+                                <button type="button" class="btn-logout-all" id="logoutAllBtn">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    Logout from all devices
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-back" id="backBtn">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Portfolio
+                        </button>
+                        <button type="submit" class="btn btn-continue" id="continueBtn">
+                            Complete Setup
+                            <i class="fas fa-check-circle"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p class="footer-text">© 2024 SkillCentrum. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../../assets/js/account-security.js"></script>
+</body>
+</html>

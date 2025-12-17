@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - SkillCentrum</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="../../assets/css/main.css">
+    <link rel="stylesheet" href="../../assets/css/freelance.css">
+</head>
+<body class="setup-page">
+    <!-- Top Navigation -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="brand-section">
+                    <h1 class="brand">SkillCentrum</h1>
+                </div>
+                <div class="profile-section">
+                    <div class="profile-icon">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="setup-container">
+        <!-- Progress Steps Navigation -->
+        <div class="steps-navigation">
+            <div class="steps-list">
+                <div class="step-item completed">
+                    <span class="step-number">
+                        <i class="fas fa-check"></i>
+                    </span>
+                    <span class="step-text">Personal Info</span>
+                </div>
+                <div class="step-connector completed"></div>
+                <div class="step-item active">
+                    <span class="step-number">2</span>
+                    <span class="step-text">Portfolio</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-item">
+                    <span class="step-number">3</span>
+                    <span class="step-text">Account Security</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="progress-section">
+            <div class="progress-track">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 50%;"></div>
+                </div>
+                <div class="progress-info">
+                    <div class="progress-percentage">
+                        <span id="currentPercent">50%</span> Complete
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Form Section -->
+        <div class="form-section">
+            <div class="form-container">
+                <!-- Form Header -->
+                <div class="form-header">
+                    <h2 class="form-title">Portfolio</h2>
+                    <p class="form-subtitle">
+                        This is your time to shine. Let potential buyers know what you do best and 
+                        how you gained your skills, certifications and experiences.
+                    </p>
+                </div>
+
+                <!-- Required Note -->
+                <div class="required-note">*Mandatory fields</div>
+
+                <!-- Form Content -->
+                <form class="portfolio-form" id="portfolioForm">
+                    <!-- Occupation -->
+                    <div class="form-group">
+                        <div class="form-group-header">
+                            <h3 class="group-title">Your Occupation*</h3>
+                        </div>
+                        <div class="input-group">
+                            <div class="select-wrapper">
+                                <select class="form-select" id="occupation" required>
+                                    <option value="" disabled selected>Select Occupation</option>
+                                    <option value="web-developer">Web Developer</option>
+                                    <option value="graphic-designer">Graphic Designer</option>
+                                    <option value="content-writer">Content Writer</option>
+                                    <option value="digital-marketer">Digital Marketer</option>
+                                    <option value="video-editor">Video Editor</option>
+                                </select>
+                                <i class="fas fa-chevron-down select-arrow"></i>
+                            </div>
+                            <div class="add-new-option">
+                                <button type="button" class="btn-add-new" id="addOccupationBtn">
+                                    <i class="fas fa-plus"></i>
+                                    Add New
+                                </button>
+                            </div>
+                            <div class="error-message" style="display: none;">Please select or add your occupation</div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="form-group">
+                        <div class="form-group-header">
+                            <h3 class="group-title">Skills*</h3>
+                        </div>
+                        <div class="skills-input-section">
+                            <div class="skills-input-row">
+                                <div class="skill-input-field">
+                                    <input type="text" class="form-input" id="skillInput" placeholder="Add Skill (e.g Web Development)">
+                                </div>
+                                <div class="level-select-field">
+                                    <div class="select-wrapper">
+                                        <select class="form-select" id="skillLevel">
+                                            <option value="" disabled selected>Experience Level</option>
+                                            <option value="beginner">Beginner</option>
+                                            <option value="intermediate">Intermediate</option>
+                                            <option value="advanced">Advanced</option>
+                                            <option value="expert">Expert</option>
+                                        </select>
+                                        <i class="fas fa-chevron-down select-arrow"></i>
+                                    </div>
+                                </div>
+                                <div class="add-skill-btn">
+                                    <button type="button" class="btn-add-skill" id="addSkillBtn">
+                                        <i class="fas fa-plus"></i>
+                                        Add
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Skills List -->
+                        <div class="skills-list" id="skillsList">
+                            <div class="empty-list-message">
+                                No skills added yet. Add your first skill above.
+                            </div>
+                        </div>
+                        <div class="error-message" id="skillsError" style="display: none;">Please add at least one skill</div>
+                    </div>
+
+                    <!-- Education -->
+                    <div class="form-group">
+                        <div class="form-group-header">
+                            <h3 class="group-title">Education</h3>
+                        </div>
+                        <div class="education-form">
+                            <div class="education-grid">
+                                <div class="input-group">
+                                    <label class="input-label">Country of College/University</label>
+                                    <input type="text" class="form-input" id="educationCountry" placeholder="Enter country">
+                                </div>
+                                <div class="input-group">
+                                    <label class="input-label">University/College Name</label>
+                                    <input type="text" class="form-input" id="universityName" placeholder="Enter university name">
+                                </div>
+                                <div class="input-group">
+                                    <label class="input-label">Title</label>
+                                    <input type="text" class="form-input" id="educationTitle" placeholder="e.g. Bachelor's Degree">
+                                </div>
+                                <div class="input-group">
+                                    <label class="input-label">Major</label>
+                                    <input type="text" class="form-input" id="educationMajor" placeholder="Enter major">
+                                </div>
+                                <div class="input-group">
+                                    <label class="input-label">Year</label>
+                                    <input type="number" class="form-input" id="educationYear" placeholder="YYYY" min="1900" max="2100">
+                                </div>
+                            </div>
+                            <button type="button" class="btn-add-education" id="addEducationBtn">
+                                <i class="fas fa-plus"></i>
+                                Add Education
+                            </button>
+                        </div>
+                        
+                        <!-- Education List -->
+                        <div class="education-list" id="educationList">
+                            <div class="empty-list-message">
+                                No education added yet. Add your first education entry above.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Certification -->
+                    <div class="form-group">
+                        <div class="form-group-header">
+                            <h3 class="group-title">Certification</h3>
+                        </div>
+                        <div class="certification-form">
+                            <div class="certification-grid">
+                                <div class="input-group">
+                                    <label class="input-label">Certificate or Award</label>
+                                    <input type="text" class="form-input" id="certificateName" placeholder="Enter certificate name">
+                                </div>
+                                <div class="input-group">
+                                    <label class="input-label">Certified from</label>
+                                    <input type="text" class="form-input" id="certifiedFrom" placeholder="e.g. Caresense">
+                                </div>
+                                <div class="input-group">
+                                    <label class="input-label">Year</label>
+                                    <input type="number" class="form-input" id="certificationYear" placeholder="YYYY" min="1900" max="2100">
+                                </div>
+                            </div>
+                            <button type="button" class="btn-add-certification" id="addCertificationBtn">
+                                <i class="fas fa-plus"></i>
+                                Add Certification
+                            </button>
+                        </div>
+                        
+                        <!-- Certification List -->
+                        <div class="certification-list" id="certificationList">
+                            <div class="empty-list-message">
+                                No certifications added yet. Add your first certification above.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Personal Website -->
+                    <div class="form-group">
+                        <div class="form-group-header">
+                            <h3 class="group-title">
+                                Personal website 
+                                <span class="privacy-badge">
+                                    <i class="fas fa-lock"></i>
+                                    private
+                                </span>
+                            </h3>
+                        </div>
+                        <div class="input-group">
+                            <input type="url" class="form-input" id="personalWebsite" placeholder="https://yourwebsite.com">
+                            <div class="input-hint">Provide a link to your own professional website</div>
+                        </div>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-back" id="backBtn">
+                            <i class="fas fa-arrow-left"></i>
+                            Back to Personal Info
+                        </button>
+                        <button type="submit" class="btn btn-continue" id="continueBtn">
+                            Continue to Account Security
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <p class="footer-text">© 2024 SkillCentrum. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../../assets/js/portfolio.js"></script>
+</body>
+</html>
