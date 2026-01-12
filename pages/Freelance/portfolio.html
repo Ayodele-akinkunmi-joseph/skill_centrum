@@ -94,25 +94,14 @@
                         <div class="form-group-header">
                             <h3 class="group-title">Your Occupation*</h3>
                         </div>
-                        <div class="input-group">
-                            <div class="select-wrapper">
-                                <select class="form-select" id="occupation" required>
-                                    <option value="" disabled selected>Select Occupation</option>
-                                    <option value="web-developer">Web Developer</option>
-                                    <option value="graphic-designer">Graphic Designer</option>
-                                    <option value="content-writer">Content Writer</option>
-                                    <option value="digital-marketer">Digital Marketer</option>
-                                    <option value="video-editor">Video Editor</option>
-                                </select>
-                                <i class="fas fa-chevron-down select-arrow"></i>
-                            </div>
-                            <div class="add-new-option">
-                                <button type="button" class="btn-add-new" id="addOccupationBtn">
-                                    <i class="fas fa-plus"></i>
-                                    Add New
-                                </button>
-                            </div>
-                            <div class="error-message" style="display: none;">Please select or add your occupation</div>
+                        <div class="skills-input-row">
+                            <input type="text" class="form-input" id="occupationInput" placeholder="e.g Web Developer">
+                            <button type="button" class="btn-add-skill" id="addOccupationBtn">
+                                <i class="fas fa-plus"></i> Add
+                            </button>
+                        </div>
+                        <div class="skills-list" id="occupationList">
+                            <div class="empty-list-message">No occupation added yet.</div>
                         </div>
                     </div>
 
@@ -127,33 +116,24 @@
                                     <input type="text" class="form-input" id="skillInput" placeholder="Add Skill (e.g Web Development)">
                                 </div>
                                 <div class="level-select-field">
-                                    <div class="select-wrapper">
-                                        <select class="form-select" id="skillLevel">
-                                            <option value="" disabled selected>Experience Level</option>
-                                            <option value="beginner">Beginner</option>
-                                            <option value="intermediate">Intermediate</option>
-                                            <option value="advanced">Advanced</option>
-                                            <option value="expert">Expert</option>
-                                        </select>
-                                        <i class="fas fa-chevron-down select-arrow"></i>
-                                    </div>
+                                    <select class="form-select" id="skillLevel">
+                                        <option value="" disabled selected>Experience Level</option>
+                                        <option value="beginner">Beginner</option>
+                                        <option value="intermediate">Intermediate</option>
+                                        <option value="advanced">Advanced</option>
+                                        <option value="expert">Expert</option>
+                                    </select>
                                 </div>
                                 <div class="add-skill-btn">
                                     <button type="button" class="btn-add-skill" id="addSkillBtn">
-                                        <i class="fas fa-plus"></i>
-                                        Add
+                                        <i class="fas fa-plus"></i> Add
                                     </button>
                                 </div>
                             </div>
                         </div>
-                        
-                        <!-- Skills List -->
                         <div class="skills-list" id="skillsList">
-                            <div class="empty-list-message">
-                                No skills added yet. Add your first skill above.
-                            </div>
+                            <div class="empty-list-message">No skills added yet. Add your first skill above.</div>
                         </div>
-                        <div class="error-message" id="skillsError" style="display: none;">Please add at least one skill</div>
                     </div>
 
                     <!-- Education -->
@@ -163,38 +143,18 @@
                         </div>
                         <div class="education-form">
                             <div class="education-grid">
-                                <div class="input-group">
-                                    <label class="input-label">Country of College/University</label>
-                                    <input type="text" class="form-input" id="educationCountry" placeholder="Enter country">
-                                </div>
-                                <div class="input-group">
-                                    <label class="input-label">University/College Name</label>
-                                    <input type="text" class="form-input" id="universityName" placeholder="Enter university name">
-                                </div>
-                                <div class="input-group">
-                                    <label class="input-label">Title</label>
-                                    <input type="text" class="form-input" id="educationTitle" placeholder="e.g. Bachelor's Degree">
-                                </div>
-                                <div class="input-group">
-                                    <label class="input-label">Major</label>
-                                    <input type="text" class="form-input" id="educationMajor" placeholder="Enter major">
-                                </div>
-                                <div class="input-group">
-                                    <label class="input-label">Year</label>
-                                    <input type="number" class="form-input" id="educationYear" placeholder="YYYY" min="1900" max="2100">
-                                </div>
+                                <input type="text" class="form-input" id="educationCountry" placeholder="Country">
+                                <input type="text" class="form-input" id="universityName" placeholder="University">
+                                <input type="text" class="form-input" id="educationTitle" placeholder="Title">
+                                <input type="text" class="form-input" id="educationMajor" placeholder="Major">
+                                <input type="number" class="form-input" id="educationYear" placeholder="Year" min="1900" max="2100">
                             </div>
                             <button type="button" class="btn-add-education" id="addEducationBtn">
-                                <i class="fas fa-plus"></i>
-                                Add Education
+                                <i class="fas fa-plus"></i> Add Education
                             </button>
                         </div>
-                        
-                        <!-- Education List -->
                         <div class="education-list" id="educationList">
-                            <div class="empty-list-message">
-                                No education added yet. Add your first education entry above.
-                            </div>
+                            <div class="empty-list-message">No education added yet. Add your first education entry above.</div>
                         </div>
                     </div>
 
@@ -205,30 +165,16 @@
                         </div>
                         <div class="certification-form">
                             <div class="certification-grid">
-                                <div class="input-group">
-                                    <label class="input-label">Certificate or Award</label>
-                                    <input type="text" class="form-input" id="certificateName" placeholder="Enter certificate name">
-                                </div>
-                                <div class="input-group">
-                                    <label class="input-label">Certified from</label>
-                                    <input type="text" class="form-input" id="certifiedFrom" placeholder="e.g. Caresense">
-                                </div>
-                                <div class="input-group">
-                                    <label class="input-label">Year</label>
-                                    <input type="number" class="form-input" id="certificationYear" placeholder="YYYY" min="1900" max="2100">
-                                </div>
+                                <input type="text" class="form-input" id="certificateName" placeholder="Certificate Name">
+                                <input type="text" class="form-input" id="certifiedFrom" placeholder="Certified From">
+                                <input type="number" class="form-input" id="certificationYear" placeholder="Year" min="1900" max="2100">
                             </div>
                             <button type="button" class="btn-add-certification" id="addCertificationBtn">
-                                <i class="fas fa-plus"></i>
-                                Add Certification
+                                <i class="fas fa-plus"></i> Add Certification
                             </button>
                         </div>
-                        
-                        <!-- Certification List -->
                         <div class="certification-list" id="certificationList">
-                            <div class="empty-list-message">
-                                No certifications added yet. Add your first certification above.
-                            </div>
+                            <div class="empty-list-message">No certifications added yet. Add your first certification above.</div>
                         </div>
                     </div>
 
@@ -238,22 +184,17 @@
                             <h3 class="group-title">
                                 Personal website 
                                 <span class="privacy-badge">
-                                    <i class="fas fa-lock"></i>
-                                    private
+                                    <i class="fas fa-lock"></i> private
                                 </span>
                             </h3>
                         </div>
-                        <div class="input-group">
-                            <input type="url" class="form-input" id="personalWebsite" placeholder="https://yourwebsite.com">
-                            <div class="input-hint">Provide a link to your own professional website</div>
-                        </div>
+                        <input type="url" class="form-input" id="personalWebsite" placeholder="https://yourwebsite.com">
                     </div>
 
                     <!-- Form Actions -->
                     <div class="form-actions">
                         <button type="button" class="btn btn-back" id="backBtn">
-                            <i class="fas fa-arrow-left"></i>
-                            Back to Personal Info
+                            <i class="fas fa-arrow-left"></i> Back to Personal Info
                         </button>
                         <button type="submit" class="btn btn-continue" id="continueBtn">
                             Continue to Account Security
